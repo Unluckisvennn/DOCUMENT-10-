@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>DOCUMENT 1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 480px;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .feat {
+      color: #b00000;
+      font-size: 0.85em;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 40px rgba(255,255,255,0.15);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+
+    img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 60px rgba(255,255,255,0.3);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 30px;
+    }
+
+    li {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: background 0.3s ease, padding-left 0.3s ease;
+    }
+
+    li:hover {
+      background: rgba(255,255,255,0.05);
+      padding-left: 20px;
+    }
+
+    #audioPlayer {
+      width: 100%;
+      margin-top: 20px;
+      display: none;
+    }
+
+    #surpriseButton {
+      margin-top: 20px;
+      padding: 15px 25px;
+      font-size: 18px;
+      background: #b00000;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+      z-index: 10;
+      position: relative;
+    }
+
+    #videoContainer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      z-index: 100;
+    }
+
+    #finalVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 600px) {
+      li { font-size: 16px; padding: 12px; }
+      #surpriseButton { font-size: 16px; padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>DOCUMENT 1</h1>
+    <img id="cover" src="cover.jpg" alt="Cover Album" />
+    <div id="hintCover" style="opacity:0.6; margin-top:12px; font-size:13px;">Clique sur la cover</div>
+
+    <ul id="tracklist" class="hidden">
+      <li onclick="playTrack(0)">01 — DOCUMENT 1</li>
+      <li onclick="playTrack(1)">02 — DOCUMENT 2 <span class="feat">Feat O'G</span></li>
+      <li onclick="playTrack(2)">03 — PREPA <span class="feat">Feat LUSHOW</span></li>
+      <li onclick="playTrack(3)">04 — ANNEXE</li>
+    </ul>
+
+    <audio id="audioPlayer" controls></audio>
+
+    <button id="surpriseButton">Voir la surprise 🎬</button>
+  </div>
+
+  <div id="videoContainer">
+    <video id="finalVideo" controls playsinline></video>
+  </div>
+
+  <script>
+    const cover = document.getElementById('cover');
+    const hintCover = document.getElementById('hintCover');
+    const tracklist = document.getElementById('tracklist');
+    const audioPlayer = document.getElementById('audioPlayer');
+    const surpriseButton = document.getElementById('surpriseButton');
+    const videoContainer = document.getElementById('videoContainer');
+    const finalVideo = document.getElementById('finalVideo');
+
+    const tracks = ['track1.mp3','track2.mp3','track3.mp3','track4.mp3'];
+    let listenedTracks = new Set();
+
+    cover.addEventListener('click', () => {
+      cover.style.display = 'none';
+      hintCover.style.display = 'none';
+      tracklist.classList.remove('hidden');
+    });
+
+    function playTrack(index) {
+      audioPlayer.src = tracks[index];
+      audioPlayer.style.display = 'block';
+      audioPlayer.play();
+
+      audioPlayer.onended = () => {
+        listenedTracks.add(index);
+        if(listenedTracks.size === tracks.length){
+          surpriseButton.style.display = 'inline-block';
+        }
+      };
+    }
+
+    surpriseButton.addEventListener('click', () => {
+      videoContainer.style.display = 'flex';
+      finalVideo.src = 'final-video.mp4';
+      finalVideo.play();
+    });
+
+    finalVideo.onended = () => {
+      videoContainer.style.display = 'none';
+      alert('ON SE RETROUVE DANS DOCUMENT 2');
+    };
+  </script>
+</body>
+</html>
